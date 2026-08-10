@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ./
+      dockerfile: build/docker/api/Dockerfile
+    volumes:
+      - ./api:/app
+    ports:
+      - "8081:80"
+
+  ui:
+    build:
+      context: ./
+      dockerfile: build/docker/ui/Dockerfile
+    volumes:
+      - ./ui:/usr/share/nginx/html
+    ports:
+      - "8080:80"
