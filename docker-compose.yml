@@ -18,3 +18,17 @@ services:
       - ./ui:/usr/share/nginx/html
     ports:
       - "8080:80"
+
+
+  db:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: my-secret-pw
+      MYSQL_DATABASE: mydb
+    ports:
+      - 3307:3306
+    volumes:
+      - db-volume:/var/lib/mysql
+
+volumes:
+  db-volume:
